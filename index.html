@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nantenaina Rakotoaritiana - Développeur web full-stack</title>
+  <meta name="description" content="Portfolio de Nantenaina Rakotoaritiana, développeur web full-stack (Vue.js, Symfony, NestJS) basé à Madagascar." />
+  <meta name="theme-color" content="#070b12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ ICÔNES (sprite SVG, réutilisées avec <use href="#i-...">) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></g></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></g></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g></symbol>
+      <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></g></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></g></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></g></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+      <symbol id="i-grad" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></g></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#about">Aller au contenu</a>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Retour en haut">&lt;NR /&gt;</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+      <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
+        <a href="#about">À propos</a>
+        <a href="#skills">Compétences</a>
+        <a href="#projects">Projets</a>
+        <a href="#experience">Parcours</a>
+        <a href="#contact">Contact</a>
+        <a href="cv.pdf" class="btn btn--outline btn--sm nav__cv" download="CV-Nantenaina-Rakotoaritiana.pdf">
+          <svg class="icon"><use href="#i-download"/></svg> CV
+        </a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <p class="status">
+            <span class="status__dot" aria-hidden="true"></span>
+            Disponible pour de nouvelles opportunités
+          </p>
+          <p class="hero__hello mono">Bonjour, je suis</p>
+          <h1 class="hero__name">Nantenaina Rakotoaritiana</h1>
+          <p class="hero__title">
+            Je développe <span class="typed gradient-text" id="typed">des interfaces Vue.js</span><span class="cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero__lead">
+            Développeur web full-stack basé à <strong>Madagascar</strong>. Depuis 2020, je conçois,
+            maintiens et fais évoluer des plateformes web avec Vue.js, Symfony et NestJS.
+          </p>
+          <div class="hero__cta">
+            <a href="#projects" class="btn btn--primary">
+              Voir mes projets <svg class="icon"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--outline">Me contacter</a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Expérience</dt><dd>6+ ans</dd></div>
+            <div><dt>Stack principale</dt><dd>Vue.js · Symfony · NestJS</dd></div>
+            <div><dt>Formation</dt><dd>Master II en cours</dd></div>
+          </dl>
+        </div>
+
+        <!-- Carte « code » décorative -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span></span><span></span><span></span>
+              <p class="mono">developpeur.ts</p>
+            </div>
+<pre class="code-card__body mono"><code><span class="c-k">const</span> <span class="c-v">developpeur</span> = {
+  nom: <span class="c-s">'Nantenaina'</span>,
+  role: <span class="c-s">'Full-stack'</span>,
+  front: [<span class="c-s">'Vue.js'</span>, <span class="c-s">'JavaScript'</span>],
+  back: [<span class="c-s">'Symfony'</span>, <span class="c-s">'NestJS'</span>],
+  principes: [<span class="c-s">'MVC'</span>, <span class="c-s">'POO'</span>],
+  disponible: <span class="c-k">true</span>,
+};</code></pre>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll" aria-label="Faire défiler vers la section À propos">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ============ À PROPOS ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">qui je suis</p>
+          <h2 class="section__title">À propos</h2>
+        </header>
+        <div class="about reveal">
+          <div class="about__text">
+            <p class="about__intro">
+              Passionné par les nouvelles technologies, j'ai commencé dans
+              l'<strong>administration réseaux et systèmes</strong> avant de me réorienter
+              vers le <strong>génie logiciel</strong>.
+            </p>
+            <p>
+              Cette double compétence me permet d'aborder chaque application avec une vision
+              globale, technique et rigoureuse : du serveur jusqu'à l'interface.
+            </p>
+            <p>
+              Aujourd'hui développeur chez <strong>TANATEAM</strong>, je fais évoluer une
+              plateforme web d'envergure, et je prépare en parallèle un
+              <strong>Master II en informatique</strong> au CNTEMAD.
+            </p>
+            <ul class="about__facts stagger">
+              <li><svg class="icon"><use href="#i-pin"/></svg> Madagascar</li>
+              <li><svg class="icon"><use href="#i-briefcase"/></svg> Développeur web chez TANATEAM</li>
+              <li><svg class="icon"><use href="#i-grad"/></svg> Master II Informatique (en cours)</li>
+            </ul>
+          </div>
+          <figure class="about__photo">
+            <img src="photo.webp" alt="Portrait de Nantenaina Rakotoaritiana" width="600" height="600" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPÉTENCES ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">ma stack</p>
+          <h2 class="section__title">Compétences</h2>
+          <p class="section__intro">Les technologies et méthodes que j'utilise au quotidien. Mes outils principaux sont mis en avant.</p>
+        </header>
+        <div class="skills reveal stagger">
+          <article class="card skill-card">
+            <header class="skill-card__head">
+              <span class="icon-box"><svg class="icon"><use href="#i-code"/></svg></span>
+              <h3>Langages</h3>
+            </header>
+            <ul class="tags">
+              <li class="tag tag--core">PHP</li>
+              <li class="tag tag--core">JavaScript</li>
+              <li class="tag">HTML / CSS</li>
+              <li class="tag">SQL</li>
+              <li class="tag">Python</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <header class="skill-card__head">
+              <span class="icon-box"><svg class="icon"><use href="#i-layers"/></svg></span>
+              <h3>Frameworks</h3>
+            </header>
+            <ul class="tags">
+              <li class="tag tag--core">Vue.js</li>
+              <li class="tag tag--core">Symfony</li>
+              <li class="tag tag--core">NestJS</li>
+              <li class="tag">Node.js</li>
+              <li class="tag">Bootstrap</li>
+              <li class="tag">jQuery</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <header class="skill-card__head">
+              <span class="icon-box"><svg class="icon"><use href="#i-wrench"/></svg></span>
+              <h3>Méthodes &amp; outils</h3>
+            </header>
+            <ul class="tags">
+              <li class="tag tag--core">MVC</li>
+              <li class="tag tag--core">POO</li>
+              <li class="tag tag--core">Git</li>
+              <li class="tag">Jira</li>
+              <li class="tag">Trello</li>
+              <li class="tag">HubSpot</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <header class="skill-card__head">
+              <span class="icon-box"><svg class="icon"><use href="#i-globe"/></svg></span>
+              <h3>Langues</h3>
+            </header>
+            <!-- Niveau : nombre de points allumés sur 5 (data-level) -->
+            <ul class="langs">
+              <li class="lang" data-level="5" aria-label="Malagasy : niveau 5 sur 5"><span>Malagasy</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+              <li class="lang" data-level="3" aria-label="Français : niveau 3 sur 5"><span>Français</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+              <li class="lang" data-level="3" aria-label="Anglais : niveau 3 sur 5"><span>Anglais</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+              <li class="lang" data-level="2" aria-label="Allemand : niveau 2 sur 5"><span>Allemand</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJETS ============ -->
+    <!-- Pour ajouter un projet : copie un bloc <article class="card project"> ... </article>. -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">réalisations</p>
+          <h2 class="section__title">Projets</h2>
+          <p class="section__intro">Quelques projets personnels réalisés en dehors du travail.</p>
+        </header>
+        <div class="projects reveal stagger">
+          <article class="card project project--featured">
+            <figure class="project__media">
+              <img src="images/projet-epingles.webp" width="1200" height="750" loading="lazy"
+                   alt="Page d'accueil de l'application Épingles : barre de recherche et grille d'images en mosaïque">
+            </figure>
+            <div class="project__content">
+              <div class="project__top">
+                <span class="icon-box icon-box--lg"><svg class="icon"><use href="#i-folder"/></svg></span>
+                <span class="badge">Personnel</span>
+              </div>
+              <h3 class="project__title">Clone de Pinterest</h3>
+              <p class="project__desc">
+                Application de partage d'images : inscription et connexion, publication
+                d'épingles avec upload d'image, recherche et grille en mosaïque responsive.
+                Seul l'auteur peut modifier ou supprimer ses épingles.
+              </p>
+              <ul class="project__stack"><li>Symfony 7.4</li><li>Doctrine</li><li>Twig</li><li>MariaDB</li></ul>
+              <div class="project__links">
+                <a class="link-btn link-btn--primary" href="https://epingles.alwaysdata.net" target="_blank" rel="noopener" aria-label="Voir la démo en ligne d’Épingles">
+                  <svg class="icon"><use href="#i-external"/></svg> Démo
+                </a>
+                <a class="link-btn" href="https://github.com/Nante01/Clone-Pinterest" target="_blank" rel="noopener">
+                  <svg class="icon"><use href="#i-github"/></svg> Code
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project project--featured project--reverse">
+            <figure class="project__media">
+              <img src="images/projet-appareils.webp" width="1200" height="750" loading="lazy"
+                   alt="Tableau de bord Ma maison : statistiques de consommation, filtres et cartes d'appareils avec interrupteurs">
+            </figure>
+            <div class="project__content">
+              <div class="project__top">
+                <span class="icon-box icon-box--lg"><svg class="icon"><use href="#i-folder"/></svg></span>
+                <span class="badge">Personnel</span>
+              </div>
+              <h3 class="project__title">Gestion d'appareils</h3>
+              <p class="project__desc">
+                Tableau de bord domotique : allumer et éteindre les appareils, suivre la
+                consommation, filtrer par pièce et par état. Comptes utilisateurs ou mode
+                invité, données synchronisées en temps réel entre appareils.
+              </p>
+              <ul class="project__stack"><li>Angular 21</li><li>Signals</li><li>Supabase</li><li>TypeScript</li></ul>
+              <div class="project__links">
+                <a class="link-btn link-btn--primary" href="https://ma-maison-demo.web.app" target="_blank" rel="noopener" aria-label="Voir la démo en ligne de Ma maison">
+                  <svg class="icon"><use href="#i-external"/></svg> Démo
+                </a>
+                <a class="link-btn" href="https://github.com/Nante01/AppareilTest" target="_blank" rel="noopener">
+                  <svg class="icon"><use href="#i-github"/></svg> Code
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="projects__more reveal">
+          <a href="https://github.com/Nante01" target="_blank" rel="noopener" class="btn btn--outline">
+            <svg class="icon"><use href="#i-github"/></svg> Voir tout sur GitHub
+            <svg class="icon icon--sm"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="section" id="experience">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__kicker mono">expérience</p>
+          <h2 class="section__title">Parcours</h2>
+          <p class="section__intro">Mon expérience professionnelle et ma formation.</p>
+        </header>
+
+        <div class="journey">
+          <div class="journey__group reveal">
+            <h3 class="journey__label"><svg class="icon"><use href="#i-briefcase"/></svg> Expérience</h3>
+            <ol class="timeline stagger">
+              <li class="tl-item tl-item--current">
+                <p class="tl-item__date mono">Sept. 2022 <span>— Aujourd'hui</span></p>
+                <div class="tl-item__body">
+                  <h4 class="tl-item__role">Développeur web</h4>
+                  <p class="tl-item__org">TANATEAM Sarl</p>
+                  <ul class="tl-item__list">
+                    <li>Maintenance et évolution d'une plateforme web d'envergure avec Symfony, NestJS et Vue.js.</li>
+                    <li>Optimisation des performances et nouvelles fonctionnalités pour améliorer l'expérience utilisateur.</li>
+                    <li>Conception d'architectures robustes selon le pattern MVC et la programmation orientée objet.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="tl-item">
+                <p class="tl-item__date mono">Juil. 2020 <span>— Sept. 2022</span></p>
+                <div class="tl-item__body">
+                  <h4 class="tl-item__role">Développeur web</h4>
+                  <p class="tl-item__org">Groupe E-media</p>
+                  <ul class="tl-item__list">
+                    <li>Conception et réalisation de sites internet de bout en bout.</li>
+                    <li>Refactoring de code et correction de bugs complexes pour assurer la stabilité des applications.</li>
+                    <li>Maintenance corrective et évolutive des projets existants.</li>
+                  </ul>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="journey__group reveal">
+            <h3 class="journey__label"><svg class="icon"><use href="#i-grad"/></svg> Formation</h3>
+            <ol class="timeline stagger">
+              <li class="tl-item tl-item--current">
+                <p class="tl-item__date mono">2023 <span>— En cours</span></p>
+                <div class="tl-item__body">
+                  <h4 class="tl-item__role">Master Informatique</h4>
+                  <p class="tl-item__org">CNTEMAD Madagascar</p>
+                  <p class="tl-item__note">Master I obtenu (2023-2024), Master II en cours.</p>
+                </div>
+              </li>
+              <li class="tl-item">
+                <p class="tl-item__date mono">2018 <span>— 2020</span></p>
+                <div class="tl-item__body">
+                  <h4 class="tl-item__role">Licence en informatique</h4>
+                  <p class="tl-item__org">Université E-Media Madagascar</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="contact reveal">
+          <p class="section__kicker section__kicker--center mono">contact</p>
+          <h2 class="contact__title">Travaillons <span class="gradient-text">ensemble</span></h2>
+          <p class="contact__lead">
+            Un poste, une mission freelance ou simplement une idée à échanger ?
+            Écrivez-moi, je serai ravi d'en discuter.
+          </p>
+          <div class="contact__actions">
+            <a href="mailto:nantenainarakotoaritiana@gmail.com" class="btn btn--primary btn--lg">
+              <svg class="icon"><use href="#i-send"/></svg> M'écrire un e-mail
+            </a>
+            <button type="button" class="btn btn--outline btn--lg" id="copyEmail" data-email="nantenainarakotoaritiana@gmail.com">
+              <svg class="icon" id="copyIcon"><use href="#i-copy"/></svg>
+              <span id="copyLabel">Copier l'adresse</span>
+            </button>
+          </div>
+          <p class="contact__email mono">nantenainarakotoaritiana@gmail.com</p>
+          <ul class="socials">
+            <li><a href="https://github.com/Nante01" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a></li>
+            <li><a href="mailto:nantenainarakotoaritiana@gmail.com" aria-label="E-mail"><svg class="icon"><use href="#i-mail"/></svg></a></li>
+            <li><a href="cv.pdf" download="CV-Nantenaina-Rakotoaritiana.pdf" aria-label="Télécharger le CV"><svg class="icon"><use href="#i-download"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> Nantenaina Rakotoaritiana</p>
+      <p class="footer__made mono">Conçu &amp; développé en HTML, CSS &amp; JS</p>
+      <a href="#top" class="footer__top" aria-label="Retour en haut">
+        <svg class="icon"><use href="#i-arrow-up"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <a href="#top" class="to-top" id="toTop" aria-label="Retour en haut de la page">
+    <svg class="icon"><use href="#i-arrow-up"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
